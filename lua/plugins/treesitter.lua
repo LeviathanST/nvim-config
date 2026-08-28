@@ -2,6 +2,7 @@ return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",
   build = ":TSUpdate",
+  main = "nvim-treesitter",
   opts = {
     ensure_installed = { "lua", "c", "markdown", "kotlin", "svelte", "css", "html", "zig", "http" },
     auto_install = true,
@@ -10,7 +11,4 @@ return {
       additional_vim_regex_highlighting = false,
     },
   },
-  config = function(_, opts)
-    require("nvim-treesitter.configs").setup(opts)
-  end,
 }

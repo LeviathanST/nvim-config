@@ -9,8 +9,8 @@ opt.clipboard = "unnamedplus"
 opt.number = true
 opt.termguicolors = true
 opt.foldmethod = "expr"
-opt.foldexpr = "nvim_treesitter#foldexpr()"
-opt.indentexpr = "nvim_treesitter#indentexpr()"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
 -- NOTE: Tabs, indent
 opt.expandtab = true -- Use spaces instead of tabs

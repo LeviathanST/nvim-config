@@ -12,12 +12,11 @@ return {
       },
     },
     config = function()
-      local languages = require("lang.lang")
-      local filetypes = require("settings").lsp_config.filetypes
+      local servers = require("config.lsp.servers")
 
       -- Shared capabilities for every server
       vim.lsp.config("*", {
-        capabilities = require("lang.lsp").capabilities,
+        capabilities = require("config.lsp").capabilities,
       })
 
       -- Shared on_attach logic, applied once for every attached server
@@ -27,15 +26,18 @@ return {
         callback = function(ev)
           local client = vim.lsp.get_client_by_id(ev.data.client_id)
           if client then
-            require("lang.lsp").on_attach(client, ev.buf)
+            require("config.lsp").on_attach(client, ev.buf)
           end
         end,
       })
 
-      -- Enable LSP servers declared in lua/lang/
-      for _, filetype in ipairs(filetypes) do
-        local language = languages[filetype]
-        vim.lsp.enable(language.lsp_server)
+      -- Enable servers and apply per-server overrides from config/lsp/servers/
+      for _, name in ipairs(servers) do
+        local ok, cfg = pcall(require, "config.lsp.servers." .. name)
+        if ok and cfg then
+          vim.lsp.config(name, cfg)
+        end
+        vim.lsp.enable(name)
       end
     end,
   },

@@ -1,10 +1,4 @@
-local lsp = require("util")
-
 return {
-  cmd = { "lua-language-server" },
-  filetypes = { "lua" },
-  on_attach = lsp.on_attach,
-  capabilities = lsp.capabilities,
   settings = {
     Lua = {
       runtime = { version = "LuaJIT" },
