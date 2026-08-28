@@ -1,21 +1,19 @@
 local M = {}
 
 M.on_attach = function(client, bufnr)
-  local opts = { silent = true, noremap = true }
-  local function buf_set_keymap(mode, mapping, command)
-    vim.api.nvim_buf_set_keymap(bufnr, mode, mapping, command, opts)
-  end
+  local opts = { silent = true, noremap = true, buffer = bufnr }
 
   if vim.bo.filetype == "sql" then
     client.server_capabilities.documentFormattingProvider = false
   end
 
-  buf_set_keymap("n", "gd", "<Cmd>lua vim.lsp.buf.definition()<CR>")
-  buf_set_keymap("n", "gD", "<Cmd>lua vim.lsp.buf.declaration()<CR>")
-  buf_set_keymap("n", "<leader>d", "<Cmd>lua vim.diagnostic.open_float()<CR>")
-  buf_set_keymap("n", "K", "<Cmd>lua require('pretty_hover').hover()<CR>")
-  buf_set_keymap("n", "<leader>rn", "<Cmd>lua vim.lsp.buf.rename()<CR>")
-  buf_set_keymap("n", "<leader>f", "<Cmd>lua vim.lsp.buf.code_action()<CR>")
+  vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+  vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+  vim.keymap.set("n", "K", function() require("pretty_hover").hover() end, opts)
+  vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+  vim.keymap.set("n", "<leader>f", vim.lsp.buf.code_action, opts)
 end
+
 M.capabilities = require("blink.cmp").get_lsp_capabilities()
+
 return M

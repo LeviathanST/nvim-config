@@ -10,7 +10,6 @@ return {
       },
     },
     fuzzy = {
-      implementation = "rust",
       prebuilt_binaries = { download = true },
     },
     completion = {

@@ -2,18 +2,13 @@ return {
   lsp_config = {
     filetypes = {
       "lua",
-      -- "kotlin",
+      "c",
+      "kotlin",
       "md",
-      -- "sql",
-      "html",
+      "sql",
       "ts",
-      -- "svelte",
+      "svelte",
       "zig",
-      -- "http",
-      "nix",
-      -- "clangd",
-      -- "c",
-      "basedpyright",
     },
   },
   dap_config = {
