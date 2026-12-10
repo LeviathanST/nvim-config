@@ -20,3 +20,7 @@ opt.smartindent = false -- Autoindent new lines
 
 --- NOTE: Local buffer
 opt.swapfile = false
+
+-- NOTE: md-render renders at window width up to this cap; keep it high so
+-- in-window renders fill a wide screen. Lower it if prose lines feel too long.
+vim.g.md_render_max_width = 300
