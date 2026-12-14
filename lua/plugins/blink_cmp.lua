@@ -1,6 +1,9 @@
 return {
   "saghen/blink.cmp",
-  build = "cargo build --release",
+  version = "1.*",
+  dependencies = {
+    "rafamadriz/friendly-snippets",
+  },
   opts = {
     keymap = {
       ["<C-leader>"] = {
@@ -8,9 +11,6 @@ return {
           cmp.show({ providers = { "snippets" } })
         end,
       },
-    },
-    fuzzy = {
-      prebuilt_binaries = { download = true },
     },
     completion = {
       documentation = { auto_show = true, auto_show_delay_ms = 0 },

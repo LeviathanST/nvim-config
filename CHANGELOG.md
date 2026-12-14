@@ -20,3 +20,4 @@ and the format version adheres to [Sematic Versioning](https://semver.org/spec/v
 - lua_ls/zls/rust-analyzer/basedpyright settings now actually applied
 - lint-on-save autocmd is now wired (was never required)
 - options used removed `nvim_treesitter#foldexpr()` / `#indentexpr()` functions
+- herdr comment citations are clamped to the lines a buffer still has (`lua/config/herdr-comment-clamp.lua`), so a file that shrank under a comment no longer aborts the send

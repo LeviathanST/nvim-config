@@ -4,8 +4,11 @@ return {
   "ts_ls",
   "html",
   "cssls",
+  "jsonls",
+  "eslint",
   "emmet_language_server",
   "lua_ls",
+  "luau_lsp",
   "clangd",
   "kotlin_language_server",
   "marksman",
@@ -13,5 +16,6 @@ return {
   "svelte",
   "zls",
   "rust-analyzer",
+  "tailwindcss",
   -- "basedpyright", -- enable for Python (override config exists)
 }

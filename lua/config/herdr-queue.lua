@@ -82,6 +82,18 @@ local function hc_bin()
   return require("herdr-nvim.hc").bin()
 end
 
+-- A comment can outlive the lines it pointed at: the file was rewritten on
+-- disk and reloaded, say. The plugin clamps the citation, but a snippet that
+-- still finds nothing to read must not take the whole batch down: the note
+-- goes out without the code under it rather than not at all.
+local function safe_snippet(c)
+  local ok, snippet = pcall(comments.snippet, c.id)
+  if ok then return snippet end
+  notify(string.format("cannot read %s:%d-%d; sending its note without the code",
+    vim.fn.fnamemodify(c.file, ":t"), c.start_line, c.end_line), vim.log.levels.WARN)
+  return {}
+end
+
 -- The comment ids as they are now: a queued id that moved is re-resolved, and
 -- one the person deleted is dropped rather than sent with a stale location.
 local function items_from(ids)
@@ -89,7 +101,7 @@ local function items_from(ids)
   for _, id in ipairs(ids) do
     local c = comments.get(id)
     if c then
-      table.insert(out, { comment = c, snippet = comments.snippet(id) })
+      table.insert(out, { comment = c, snippet = safe_snippet(c) })
     end
   end
   return out
