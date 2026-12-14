@@ -2,7 +2,7 @@ return {
   {
     "neovim/nvim-lspconfig",
     dependencies = {
-      { "saghen/blink.cmp", build = "cargo build --release" },
+      { "saghen/blink.cmp" },
       {
         "folke/lazydev.nvim",
         ft = "lua",

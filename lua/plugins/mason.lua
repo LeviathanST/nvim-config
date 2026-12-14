@@ -10,9 +10,12 @@ return {
         "sqls", --- SQL
         "ts_ls", --- TS/JS
         "svelte", --- Svelte
-        "html", --- HTML (vscode-html-language-server)
-        "cssls", --- CSS (vscode-css-language-server)
-        "emmet_language_server", --- Emmet
+         "html", --- HTML (vscode-html-language-server)
+         "cssls", --- CSS (vscode-css-language-server)
+         "jsonls", --- JSON (vscode-json-language-server)
+         "eslint", --- ESLint (vscode-eslint-language-server)
+         "emmet_language_server", --- Emmet
+         "tailwindcss", --- Tailwind CSS
       },
     },
   },
@@ -28,8 +31,9 @@ return {
     "zapling/mason-conform.nvim",
     opts = {
       ensure_installed = {
-        "stylua",
-        "clang_format",
+         "stylua",
+         "clang_format",
+         "prettier",
       },
     },
   },
